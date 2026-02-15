@@ -1,0 +1,71 @@
+/* Twitch Chat Below - Layout override styles */
+
+/* ===== CSS Variables ===== */
+body.tcb-enabled {
+  --tcb-chat-width: 340px;
+  --tcb-remaining-height: 400px; /* JS will override */
+}
+
+/* ===== Chat: fixed to right side below video ===== */
+body.tcb-enabled .right-column,
+body.tcb-enabled .right-column--beside {
+  display: block !important;
+  position: fixed !important;
+  z-index: 2000 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  left: unset !important;
+  top: unset !important;
+  height: var(--tcb-remaining-height) !important;
+  width: var(--tcb-chat-width) !important;
+}
+
+/* Remove the translateX that Twitch uses to position chat beside video */
+body.tcb-enabled .channel-root__right-column,
+body.tcb-enabled .channel-root__right-column--expanded {
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+}
+
+/* Chat internals: fill the container */
+body.tcb-enabled .right-column .chat-shell,
+body.tcb-enabled .right-column .stream-chat,
+body.tcb-enabled .right-column .chat-room,
+body.tcb-enabled .right-column .chat-room__content,
+body.tcb-enabled .right-column .chat-list--default {
+  height: 100% !important;
+}
+
+/* ===== Main content: no bottom margin needed, info fills left side ===== */
+body.tcb-enabled .twilight-main {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* ===== Channel root & info: full width minus chat ===== */
+body.tcb-enabled .channel-root {
+  width: 100% !important;
+}
+
+body.tcb-enabled .channel-root__main--with-chat {
+  width: 100% !important;
+}
+
+body.tcb-enabled .channel-root__info,
+body.tcb-enabled .channel-root__info--with-chat {
+  width: calc(100% - var(--tcb-chat-width)) !important;
+  max-width: calc(100% - var(--tcb-chat-width)) !important;
+}
+
+/* ===== Channel info content: fill parent width ===== */
+body.tcb-enabled .channel-info-content {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* ===== Hide chat collapse toggle button ===== */
+body.tcb-enabled .right-column__toggle-visibility,
+body.tcb-enabled [data-a-target="right-column__toggle-collapse-btn"] {
+  display: none !important;
+}
